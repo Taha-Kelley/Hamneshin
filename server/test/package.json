@@ -1,0 +1,1 @@
+{ "name": "meet-tests", "private": true, "type": "module", "dependencies": { "puppeteer-core": "^24.0.0", "@sparticuz/chromium": "^138.0.0" } }

@@ -1,0 +1,11 @@
+# IP-only mode with Caddy's private CA. Works without internet access to a CA.
+# Browsers warn until the root certificate is installed on each device (see IP-ONLY.fa.md).
+{$DOMAIN} {
+	tls internal
+	encode zstd gzip
+
+	@livekit path /rtc /rtc/*
+	reverse_proxy @livekit 127.0.0.1:7880
+
+	reverse_proxy 127.0.0.1:3000
+}

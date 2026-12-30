@@ -1,0 +1,15 @@
+# IP-only mode with a real Let's Encrypt certificate (short-lived, renewed automatically by Caddy).
+# Needs: static public IP in DOMAIN, ports 80 and 443 reachable from the internet, a current Caddy image (docker compose pull).
+{$DOMAIN} {
+	tls {
+		issuer acme https://acme-v02.api.letsencrypt.org/directory {
+			profile shortlived
+		}
+	}
+	encode zstd gzip
+
+	@livekit path /rtc /rtc/*
+	reverse_proxy @livekit 127.0.0.1:7880
+
+	reverse_proxy 127.0.0.1:3000
+}

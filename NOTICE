@@ -1,0 +1,30 @@
+Hamneshin (هم‌نشین)
+Copyright 2026 Taha Kelley
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Third-party components
+----------------------
+
+Server runtime dependencies (installed with npm, not bundled in this repository):
+- ws 8.x — MIT — https://github.com/websockets/ws
+- livekit-server-sdk 2.x — Apache-2.0 — https://github.com/livekit/server-sdk-js
+- Node.js built-in modules only otherwise (node:sqlite, node:zlib, node:http, node:https, node:crypto)
+
+Compiled browser client (client/dist, built from the upstream React application):
+- React and React DOM 19.3.1 — MIT — https://react.dev
+- LiveKit client SDK — Apache-2.0 — https://github.com/livekit/client-sdk-js
+- Base UI — MIT — https://base-ui.com
+- Lucide icons — ISC — https://lucide.dev
+- Vazirmatn font — SIL Open Font License 1.1 — https://github.com/rastikerdar/vazirmatn
+- Geist Mono font — SIL Open Font License 1.1 — https://vercel.com/font
+
+Test-only dependencies (installed with npm under server/test, never shipped):
+- puppeteer-core — Apache-2.0 — https://github.com/puppeteer/puppeteer
+- @sparticuz/chromium — MIT — https://github.com/Sparticuz/chromium
+
+Infrastructure images referenced by docker-compose.yml (pulled separately):
+- livekit/livekit-server — Apache-2.0 — https://github.com/livekit/livekit
+- redis:7-alpine — see https://redis.io/legal/licenses/
+- caddy:2-alpine — Apache-2.0 — https://github.com/caddyserver/caddy
+- node:22-alpine — MIT — https://github.com/nodejs/docker-node

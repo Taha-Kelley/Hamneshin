@@ -1,0 +1,30 @@
+# Dependencies
+node_modules/
+
+# Python caches (client build script)
+__pycache__/
+*.py[cod]
+
+# Runtime data: accounts database, secure admin file, room snapshots
+data/*
+!data/.gitkeep
+
+# Local secrets and environment
+.env
+.env.*
+!.env.example
+
+# Logs, archives and temporary files
+*.log
+*.tmp
+*.bak
+*.zip
+*.tar.gz
+
+# OS / editors
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+*.swp

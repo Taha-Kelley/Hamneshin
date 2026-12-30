@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use Hamneshin in your work, please cite it as below."
+title: "Hamneshin"
+abstract: >-
+  Self-hosted, Persian-first online classroom: live audio and video through a
+  self-hosted LiveKit SFU, collaborative whiteboard, chat, host-controlled
+  admission and media permissions, with zero third-party runtime services.
+type: software
+version: 1.0.0
+date-released: "2026-12-30"
+license: Apache-2.0
+authors:
+  - name: "Taha Kelley"
+    alias: Taha-Kelley
+repository-code: "https://github.com/Taha-Kelley/Hamneshin"
+url: "https://github.com/Taha-Kelley/Hamneshin"
+keywords:
+  - online-classroom
+  - video-conferencing
+  - livekit
+  - webrtc
+  - whiteboard
+  - self-hosted
+  - persian
+  - rtl
+  - nodejs

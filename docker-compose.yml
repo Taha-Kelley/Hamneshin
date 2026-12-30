@@ -1,0 +1,98 @@
+services:
+  redis:
+    image: redis:7-alpine
+    network_mode: host
+    command: ["redis-server", "--bind", "127.0.0.1", "--protected-mode", "yes", "--appendonly", "yes", "--maxmemory", "256mb", "--maxmemory-policy", "noeviction"]
+    volumes:
+      - redis-data:/data
+    restart: unless-stopped
+
+  livekit:
+    image: livekit/livekit-server:v1.13.11
+    network_mode: host
+    environment:
+      LIVEKIT_CONFIG: |
+        port: 7880
+        bind_addresses:
+          - 127.0.0.1
+        log_level: info
+        rtc:
+          tcp_port: 7881
+          port_range_start: 50000
+          port_range_end: 60000
+          # Self-hosted address discovery: LiveKit advertises the server's own public IP (PUBLIC_IP in .env) and never
+          # asks an external STUN server. Set LIVEKIT_USE_EXTERNAL_IP=true only if you really want STUN-based discovery.
+          use_external_ip: ${LIVEKIT_USE_EXTERNAL_IP:-false}
+          node_ip: ${PUBLIC_IP:-}
+        redis:
+          address: 127.0.0.1:6379
+        keys:
+          ${LIVEKIT_API_KEY}: ${LIVEKIT_API_SECRET}
+        turn:
+          enabled: ${TURN_ENABLED:-true}
+          domain: ${DOMAIN}
+          udp_port: 3478
+        room:
+          max_participants: 100
+          empty_timeout: 300
+          departure_timeout: 20
+    depends_on:
+      - redis
+    restart: unless-stopped
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    network_mode: host
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      BIND_HOST: 127.0.0.1
+      TRUST_PROXY: "1"
+      ALLOWED_ORIGINS: https://${DOMAIN}
+      LIVEKIT_URL: wss://${DOMAIN}
+      LIVEKIT_API_URL: http://127.0.0.1:7880
+      LIVEKIT_API_KEY: ${LIVEKIT_API_KEY}
+      LIVEKIT_API_SECRET: ${LIVEKIT_API_SECRET}
+      # Optional self-hosted ICE/TURN (no third-party STUN is contacted by default): TURN_URLS + TURN_SECRET or ICE_SERVERS.
+      ICE_SERVERS: ${ICE_SERVERS:-}
+      TURN_URLS: ${TURN_URLS:-}
+      TURN_SECRET: ${TURN_SECRET:-}
+      MAX_PEERS: 100
+      MAX_ROOMS: 200
+      MAX_CONN_PER_IP: 250
+      ACCESS_CODE: ${ACCESS_CODE:-}
+      DATA_DIR: /data
+      SECURE_FILE: /data/secure
+      NODE_OPTIONS: --max-old-space-size=512
+    volumes:
+      - ./data:/data
+    mem_limit: 768m
+    depends_on:
+      - livekit
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/readyz').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 20s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    restart: unless-stopped
+
+  caddy:
+    image: caddy:2-alpine
+    network_mode: host
+    environment:
+      DOMAIN: ${DOMAIN}
+    volumes:
+      - ./${CADDYFILE:-Caddyfile}:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    depends_on:
+      - app
+    restart: unless-stopped
+
+volumes:
+  redis-data:
+  caddy-data:
+  caddy-config:

@@ -1,0 +1,93 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  protocol:
+    name: Protocol tests (Node ${{ matrix.node }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [22, 24]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+          cache-dependency-path: server/package-lock.json
+      - name: Install server dependencies
+        working-directory: server
+        run: npm ci --omit=dev --no-audit --no-fund
+      - name: Run protocol tests
+        working-directory: server
+        run: |
+          set -euo pipefail
+          for t in auth-store auth-migration auth-production board-and-queue class-permissions-30 \
+                   livekit-permissions-stub login-and-permissions master-mute student-rosters round2 \
+                   bugfixes e2ee-admission room-resilience hardening stress-1000; do
+            echo "::group::$t"
+            node "test/$t.mjs"
+            echo "::endgroup::"
+          done
+
+  browser:
+    name: Real-browser UI tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            server/package-lock.json
+            server/test/package-lock.json
+      - name: Install dependencies
+        run: |
+          (cd server && npm ci --omit=dev --no-audit --no-fund)
+          (cd server/test && npm ci --no-audit --no-fund)
+      - name: Check browser
+        run: google-chrome --version || chromium --version || chromium-browser --version
+      - name: Run UI tests
+        working-directory: server
+        env:
+          SHOT_DIR: ${{ runner.temp }}/ui-shots
+        run: |
+          set -euo pipefail
+          mkdir -p "$SHOT_DIR"
+          for t in ui-e2e ui-deep ui-menus; do
+            echo "::group::$t"
+            node "test/$t.mjs"
+            echo "::endgroup::"
+          done
+      - name: Upload screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ui-shots
+          path: ${{ runner.temp }}/ui-shots
+          if-no-files-found: ignore
+
+  legacy:
+    name: Legacy port-3001 tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: server/package-lock.json
+      - name: Install server dependencies
+        working-directory: server
+        run: npm ci --omit=dev --no-audit --no-fund
+      - name: Run legacy tests
+        run: bash server/test/run-legacy.sh
