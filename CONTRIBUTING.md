@@ -3,8 +3,9 @@
 Thanks for your interest! Issues and pull requests are welcome.
 
 Hamneshin is a self-hosted, Persian-first online classroom (Node.js signaling
-and auth server + compiled React client + LiveKit SFU). The user-facing docs
-are in Persian; issues and pull requests can be written in Persian or English.
+and auth server + compiled React client + LiveKit SFU). The documentation is
+in English while the app interface itself is Persian (right-to-left); issues
+and pull requests can be written in Persian or English.
 
 ## Development setup
 
@@ -56,7 +57,7 @@ cd client-src
 python3 build.py            # needs esbuild; writes new hashed assets into ../client/dist
 ```
 
-See [client-src/README.fa.md](client-src/README.fa.md) for details. When a
+See [client-src/README.md](client-src/README.md) for details. When a
 UI text or layout changes, regenerate the screenshots in `docs/screenshots/`
 and update the docs that mention it.
 

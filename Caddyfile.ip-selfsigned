@@ -1,5 +1,5 @@
 # IP-only mode with Caddy's private CA. Works without internet access to a CA.
-# Browsers warn until the root certificate is installed on each device (see IP-ONLY.fa.md).
+# Browsers warn until the root certificate is installed on each device (see docs/IP-ONLY.md).
 {$DOMAIN} {
 	tls internal
 	encode zstd gzip

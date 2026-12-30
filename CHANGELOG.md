@@ -4,8 +4,8 @@ All notable changes to this project are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 and this project adheres to [Semantic Versioning](https://semver.org/).
 
-Detailed Persian release notes for the earlier rounds live in
-[docs/CHANGES-v3.fa.md](docs/CHANGES-v3.fa.md) and [docs/CHANGES-v4.fa.md](docs/CHANGES-v4.fa.md).
+Detailed release notes for the earlier rounds live in
+[docs/CHANGES-v3.md](docs/CHANGES-v3.md) and [docs/CHANGES-v4.md](docs/CHANGES-v4.md).
 
 ## [1.0.0] - 2026-12-30
 
@@ -52,8 +52,9 @@ bundle, test suite and documentation.
 - **Tests**: 378 checks in the main suite (including 66 real-browser checks for
   the floating menus and 107 for the whiteboard) plus 66 checks in the legacy
   port-3001 suite — 444 passing checks in total.
-- **Docs**: Persian README, user guide, architecture notes, deployment guides
-  (Persian and English), security policy, contributing guide, screenshots.
+- **Docs**: README, user guide, architecture notes, deployment guides (Linux,
+  IP-only, Windows), change notes, security policy, contributing guide,
+  screenshots.
 
 ### Security
 
