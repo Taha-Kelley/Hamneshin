@@ -17,7 +17,15 @@ jobs:
       matrix:
         node: [22, 24]
     steps:
-      - uses: actions/checkout@v4
+      # This repository uses Git's SHA-256 object format, which the hosted runner's
+      # git / actions/checkout cannot fetch yet, so pull the source archive instead.
+      - name: Check out source (archive)
+        run: |
+          set -euo pipefail
+          repo="${{ github.event.pull_request.head.repo.full_name || github.repository }}"
+          sha="${{ github.event.pull_request.head.sha || github.sha }}"
+          curl -sS --fail --location --retry 3 "https://codeload.github.com/${repo}/tar.gz/${sha}" -o "$RUNNER_TEMP/source.tar.gz"
+          tar -xzf "$RUNNER_TEMP/source.tar.gz" --strip-components=1 -C "$GITHUB_WORKSPACE"
       - uses: actions/setup-node@v4
         with:
           node-version: ${{ matrix.node }}
@@ -42,7 +50,15 @@ jobs:
     name: Real-browser UI tests
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      # This repository uses Git's SHA-256 object format, which the hosted runner's
+      # git / actions/checkout cannot fetch yet, so pull the source archive instead.
+      - name: Check out source (archive)
+        run: |
+          set -euo pipefail
+          repo="${{ github.event.pull_request.head.repo.full_name || github.repository }}"
+          sha="${{ github.event.pull_request.head.sha || github.sha }}"
+          curl -sS --fail --location --retry 3 "https://codeload.github.com/${repo}/tar.gz/${sha}" -o "$RUNNER_TEMP/source.tar.gz"
+          tar -xzf "$RUNNER_TEMP/source.tar.gz" --strip-components=1 -C "$GITHUB_WORKSPACE"
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -80,7 +96,15 @@ jobs:
     name: Legacy port-3001 tests
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      # This repository uses Git's SHA-256 object format, which the hosted runner's
+      # git / actions/checkout cannot fetch yet, so pull the source archive instead.
+      - name: Check out source (archive)
+        run: |
+          set -euo pipefail
+          repo="${{ github.event.pull_request.head.repo.full_name || github.repository }}"
+          sha="${{ github.event.pull_request.head.sha || github.sha }}"
+          curl -sS --fail --location --retry 3 "https://codeload.github.com/${repo}/tar.gz/${sha}" -o "$RUNNER_TEMP/source.tar.gz"
+          tar -xzf "$RUNNER_TEMP/source.tar.gz" --strip-components=1 -C "$GITHUB_WORKSPACE"
       - uses: actions/setup-node@v4
         with:
           node-version: 22
