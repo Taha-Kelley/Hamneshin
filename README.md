@@ -6,6 +6,7 @@
 
 [![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
 [![Node](https://img.shields.io/badge/Node.js-22.13%2B-339933?logo=node.js&logoColor=white)](https://nodejs.org/)
+[![CI](https://github.com/Taha-Kelley/Hamneshin/actions/workflows/ci.yml/badge.svg)](https://github.com/Taha-Kelley/Hamneshin/actions/workflows/ci.yml)
 
 <table>
 <tr>
