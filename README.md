@@ -30,6 +30,15 @@ Built with **Node.js · WebSocket · LiveKit SFU · React 19 · Caddy · Docker*
 - **One-command deployment**: `docker compose up -d --build` with LiveKit, Redis, Caddy (automatic HTTPS) and the app itself; IP-only and Windows trial setups are documented too.
 - **444 automated checks**: 378 checks in the main suite (including 66 real-browser checks for the floating menus and 107 for the whiteboard) plus 66 checks in the legacy suite — all run and passing on this exact source tree.
 
+## Promo video
+
+A 2:11 Persian promo film (1080p, 30 fps, music-only soundtrack with on-screen subtitles) built with Remotion from real screenshots of the running app:
+
+[![Hamneshin promo video](promo/poster.png)](promo/hamneshin-promo.mp4)
+
+- **[Watch / download the promo video](promo/hamneshin-promo.mp4)** — also attached to the [v1.0.0 release](https://github.com/Taha-Kelley/Hamneshin/releases/tag/v1.0.0)
+- **[Promo folder](promo/README.md)** — scene-by-scene overview, comparison framing and accuracy notes
+
 ## Interface overview
 
 <table>
